@@ -117,17 +117,6 @@
     }
     .ornament-line:not(:empty)::before { margin-right: .75em; }
     .ornament-line:not(:empty)::after { margin-left: .75em; }
-
-    /* 배경이 밝을 때 글자를 선명하게 만들어주는 그림자 */
-    .title-text-shadow {
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8),
-                   0 4px 14px rgba(0, 0, 0, 0.9),
-                   0 0 20px rgba(0, 0, 0, 0.6);
-    }
-    .sub-text-shadow {
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9),
-                   0 2px 8px rgba(0, 0, 0, 0.7);
-    }
   </style>
 
   <!-- Firebase SDKs -->
@@ -139,54 +128,53 @@
   <!-- 메인 모바일 컨테이너 -->
   <main class="w-full max-w-[460px] bg-paper min-h-screen shadow-2xl relative flex flex-col pb-12 overflow-hidden border-x border-stone-200">
 
-    <!-- ==================== [상단 커버 헤더: 배경 이미지 선명도 상향] ==================== -->
-    <header class="relative bg-navy-950 text-white pt-20 pb-16 px-6 text-center overflow-hidden min-h-[450px] flex flex-col justify-center items-center">
+    <!-- ==================== [상단 커버 헤더: 배경 풀스크린 + 텍스트] ==================== -->
+    <header class="relative bg-navy-950 text-white pt-20 pb-16 px-6 text-center overflow-hidden min-h-[440px] flex flex-col justify-center items-center">
       
-      <!-- 1. 바탕 배경 이미지 (밝기 상향 조정) -->
-      <div class="absolute inset-0 z-0 overflow-hidden">
+      <!-- 1. 바탕 배경 이미지 -->
+      <div class="absolute inset-0 z-0">
         <img id="header-bg-img" 
              src="./logo.jpg" 
              alt="배경" 
-             class="w-full h-full object-cover scale-100 filter brightness-[0.78] contrast-105"
+             class="w-full h-full object-cover scale-105 filter brightness-[0.32] contrast-110"
              onerror="this.src='https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80'">
-        
-        <!-- 부드러운 반투명 그라데이션 (배경 글자는 보이면서 텍스트 영역만 자연스럽게 받쳐줌) -->
-        <div class="absolute inset-0 bg-gradient-to-b from-navy-950/40 via-navy-950/45 to-navy-950/90"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-navy-950/90 via-navy-950/70 to-navy-950"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:24px_24px] opacity-15"></div>
       </div>
 
       <!-- 2. 전면 콘텐츠 -->
       <div class="relative z-10 flex flex-col items-center w-full max-w-sm">
         
         <!-- 슬로건 배지 -->
-        <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-gold-400/60 bg-black/50 text-gold-200 text-xs tracking-widest font-medium mb-6 backdrop-blur-md shadow-lg">
+        <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-gold-500/50 bg-black/40 text-gold-200 text-xs tracking-widest font-medium mb-6 backdrop-blur-md shadow-lg">
           <i class="fa-solid fa-crown text-[10px] text-amber-400"></i>
           <span id="txt-motto"></span>
         </div>
 
         <!-- 골드 엠블럼 심볼 -->
-        <div class="text-gold-400 mb-5 flex items-center justify-center gap-3 drop-shadow">
-          <span class="w-8 h-[1px] bg-gold-400/60"></span>
-          <i class="fa-solid fa-award text-xl"></i>
-          <span class="w-8 h-[1px] bg-gold-400/60"></span>
+        <div class="text-gold-500/80 mb-5 flex items-center justify-center gap-3">
+          <span class="w-8 h-[1px] bg-gold-500/40"></span>
+          <i class="fa-solid fa-award text-xl text-gold-500"></i>
+          <span class="w-8 h-[1px] bg-gold-500/40"></span>
         </div>
 
-        <!-- 메인 타이틀 (선명한 텍스트 섀도우 적용) -->
-        <h1 id="txt-title" class="font-serif-kr text-[26px] sm:text-[28px] font-extrabold leading-tight tracking-tight text-white mb-5 title-text-shadow">
+        <!-- 메인 타이틀 (자동 완성) -->
+        <h1 id="txt-title" class="font-serif-kr text-[26px] sm:text-[28px] font-extrabold leading-tight tracking-tight text-white mb-6 drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">
         </h1>
 
-        <p class="text-xs text-gold-100 font-normal tracking-wide mb-6 sub-text-shadow">
+        <p class="text-xs text-gold-100/90 font-light tracking-wide mb-6">
           여러분들을 정중히 모시고자 합니다.
         </p>
 
         <!-- D-Day 및 일시 안내 배지 -->
-        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-black/60 border border-white/20 text-xs text-stone-100 backdrop-blur-md shadow-xl">
-          <span id="txt-dday" class="font-bold text-amber-300 bg-amber-400/20 px-2 py-0.5 rounded border border-amber-400/40">D-Day</span>
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-black/50 border border-white/15 text-xs text-stone-200 backdrop-blur-md shadow-inner">
+          <span id="txt-dday" class="font-bold text-amber-300 bg-amber-400/20 px-2 py-0.5 rounded border border-amber-400/30">D-Day</span>
           <span id="txt-date-header"></span>
         </div>
       </div>
     </header>
 
-    <!-- 초대의 말씀 -->
+    <!-- 초대의 말씀 (인사말 내 이름/회기 자동 완성) -->
     <section class="px-7 py-14 text-center relative">
       <div class="ornament-line text-gold-600 text-xs tracking-widest uppercase mb-3 font-semibold">INVITATION</div>
       <h2 class="font-serif-kr text-xl font-bold text-navy-900 mb-8">모시는 말씀</h2>
@@ -381,6 +369,7 @@
       <!-- 관리자 실시간 대시보드 -->
       <div id="admin-dashboard-view" class="hidden flex-1 flex flex-col overflow-hidden">
         
+        <!-- 통계 요약 -->
         <div class="p-4 bg-stone-50 border-b border-stone-200 grid grid-cols-3 gap-2 text-center text-xs shrink-0">
           <div class="bg-white p-2.5 rounded-xl border border-stone-200 shadow-sm">
             <div class="text-stone-400 text-[11px]">총 응답</div>
@@ -396,6 +385,7 @@
           </div>
         </div>
 
+        <!-- 툴바 (필터 / 초기화 / 엑셀) -->
         <div class="p-3 bg-white border-b border-stone-200 flex justify-between items-center gap-2 shrink-0">
           <div class="flex gap-1 text-xs">
             <button onclick="filterRsvp('all')" class="px-2.5 py-1 rounded-lg bg-navy-900 text-white font-medium filter-btn" data-filter="all">전체</button>
@@ -413,6 +403,7 @@
           </div>
         </div>
 
+        <!-- 리스트 영역 -->
         <div class="flex-1 overflow-y-auto p-4 space-y-2" id="admin-rsvp-list">
           <div class="text-center py-10 text-xs text-stone-400">데이터를 불러오는 중입니다...</div>
         </div>
@@ -427,21 +418,22 @@
     <span id="toast-msg">알림 메시지</span>
   </div>
 
-  <!-- 스크립트 영역 -->
+  <!-- ==================== [통합 엔진 스크립트] ==================== -->
   <script>
     const C = window.EVENT_CONFIG;
 
-    // eventId 자동 생성
+    // 1. 대수/연도 기반 고유 eventId 자동 생성 (예: "dhc-top-2026-8-9")
+    // -> 다음 행사 시 연도와 대수만 바꾸면 완전히 깨끗한 새 데이터베이스가 자동 할당됩니다.
     const eventId = `dhc-top-${C.year}-${C.outgoingTerm.replace(/[^0-9]/g, '')}-${C.incomingTerm.replace(/[^0-9]/g, '')}`;
 
-    // 날짜/시간 포맷 계산
+    // 2. 날짜/시간 포맷 계산 유틸리티
     const startDate = new Date(C.startAt);
     const endDate = new Date(C.endAt);
     const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
     const formattedDateHeader = `${startDate.getFullYear()}. ${startDate.getMonth() + 1}. ${startDate.getDate()} (${weekdays[startDate.getDay()]}) 오후 ${startDate.getHours() > 12 ? startDate.getHours() - 12 : startDate.getHours()}시`;
     const formattedFullTime = `${startDate.getFullYear()}년 ${startDate.getMonth() + 1}월 ${startDate.getDate()}일(${weekdays[startDate.getDay()]}) ${String(startDate.getHours()).padStart(2, '0')}:${String(startDate.getMinutes()).padStart(2, '0')} ~ ${String(endDate.getHours()).padStart(2, '0')}:${String(endDate.getMinutes()).padStart(2, '0')}`;
 
-    // 화면 텍스트 일괄 바인딩
+    // 3. 화면 텍스트 일괄 자동 바인딩
     document.title = `${C.year} DHC TOP ${C.term} ${C.outgoingTerm}·${C.incomingTerm} 회장 이·취임식`;
     document.getElementById('og-title').content = document.title;
 
@@ -450,6 +442,7 @@
     document.getElementById('txt-date-header').innerText = formattedDateHeader;
     document.getElementById('txt-full-datetime').innerText = formattedFullTime;
 
+    // 모시는 말씀 본문 자동 생성
     document.getElementById('txt-greeting-body').innerHTML = `
       존경하고 사랑하는 원우 및 내외 귀빈 여러분,<br><br>
       새로운 비전과 따뜻한 화합으로 도약하는<br>
@@ -490,6 +483,7 @@
     document.getElementById('link-kakao-map').href = `https://map.kakao.com/link/search/${mapQuery}`;
     document.getElementById('link-tmap').href = `https://tmap.life/search?q=${mapQuery}`;
 
+    // 토스트 및 클립보드
     function showToast(msg) {
       const toast = document.getElementById('toast');
       document.getElementById('toast-msg').innerText = msg;
@@ -520,7 +514,7 @@
       }
     }
 
-    // Firebase 연동
+    // 4. Firebase 초기화
     let db = null;
     try {
       firebase.initializeApp(C.firebaseConfig);
@@ -529,7 +523,7 @@
       console.warn("Firebase 초기화 에러:", e);
     }
 
-    // 참석 제출
+    // 5. RSVP 제출
     const rsvpForm = document.getElementById('rsvp-form');
     rsvpForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -562,7 +556,7 @@
       }
     });
 
-    // 방명록 연동
+    // 6. 방명록 연동
     const msgForm = document.getElementById('msg-form');
     const msgList = document.getElementById('messages-list');
 
@@ -610,7 +604,7 @@
       });
     }
 
-    // 관리자 모드 로직
+    // 7. 관리자 모드
     let allRsvpData = [];
     let currentFilter = 'all';
 
@@ -722,6 +716,7 @@
       }
     }
 
+    // 전체 초기화
     async function clearAllData() {
       if (!confirm("⚠️ 경고: 지금까지 등록된 모든 [참석자 명단] 및 [축하 메시지]가 영구 삭제됩니다.\n\n정말 전체 초기화하시겠습니까?")) {
         return;
@@ -749,6 +744,7 @@
       }
     }
 
+    // 엑셀(CSV) 다운로드
     function exportToCSV() {
       if (allRsvpData.length === 0) {
         alert("다운로드할 데이터가 없습니다.");
