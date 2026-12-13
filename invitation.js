@@ -1,23 +1,30 @@
 // 행사마다 이 설정 부분의 내용만 바꾸면 됩니다.
 window.INVITATION = {
-  title: "2026 DHC TOP 3기\n8·9대 회장 이·취임식",
+  eventId: "dhc-top-2026-89-inauguration",
 
+  title: "2026 DHC TOP 3기\n8·9대 회장 이·취임식",
   outgoingTitle: "DHC TOP 8대 이임회장",
   outgoingName: "정준수",
   incomingTitle: "DHC TOP 9대 취임회장",
   incomingName: "이정영",
 
-  hostMessage: "여러분들을 정중히 모시고자 합니다.",
-  startAt: "2026-12-17T11:00:00+09:00",
-  endAt: "2026-12-17T14:00:00+09:00",
+  hostMessage: "여러분을 정중히 모시고자 합니다.",
+  startAt: "2026-12-17T18:00:00+09:00",
+  endAt: "2026-12-17T20:00:00+09:00",
   address: "대구광역시 수성구 청수로 115 도도모",
   mapQuery: "",
   contactName: "문의",
   phone: "010-2103-0966",
   parkingInfo: "주차 공간이 다소 협소하오니 너른 양해 부탁드립니다.",
-  googleFormEmbedUrl: "",
   image: "assets/cover.jpg",
   imageAlt: "행사 장소 사진",
+
+  firebaseConfig: {
+    apiKey: "Firebase 콘솔에서 복사",
+    authDomain: "information-d8a4d.firebaseapp.com",
+    projectId: "information-d8a4d",
+    appId: "1:1074962948727:web:82328ef034a640b4d2dc72"
+  }
 };
 
 (() => {
