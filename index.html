@@ -9,6 +9,7 @@
   <title>모바일 초대장</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./invitation.js" defer></script>
+<script type="module" src="./rsvp.js"></script>
 </head>
 <body>
   <main class="page-shell">
@@ -84,25 +85,71 @@
       </div>
     </section>
 
-    <section id="rsvpSection" class="content-card rsvp-card" aria-labelledby="rsvpHeading">
-      <p class="section-kicker">RSVP</p>
-      <h2 id="rsvpHeading">참석 여부</h2>
-      <p class="section-description">
-        참석 여부를 알려주시면 행사 준비에 큰 도움이 됩니다.
-      </p>
+<section id="rsvpSection" class="content-card rsvp-card" aria-labelledby="rsvpHeading">
+  <p class="section-kicker">RSVP</p>
+  <h2 id="rsvpHeading">참석 여부</h2>
+  <p class="section-description">
+    회신해 주시면 행사 준비에 큰 도움이 됩니다.
+  </p>
+  <p class="form-note">
+    입력하신 성함과 참석 정보는 행사 준비 및 확인을 위해 저장됩니다.
+  </p>
 
-      <p id="rsvpPlaceholder" class="rsvp-placeholder">
-        Google Forms를 연결하면 이곳에 참석 여부 양식이 표시됩니다.
-      </p>
+  <form id="rsvpForm" class="rsvp-form">
+    <label class="form-field" for="rsvpName">
+      <span>성함</span>
+      <input
+        id="rsvpName"
+        class="form-input"
+        name="name"
+        type="text"
+        maxlength="40"
+        autocomplete="name"
+        required
+      >
+    </label>
 
-      <iframe
-        id="rsvpFrame"
-        class="rsvp-frame"
-        title="참석 여부 회신 양식"
-        loading="lazy"
-        hidden
-      ></iframe>
-    </section>
+    <fieldset class="form-fieldset">
+      <legend>참석 여부</legend>
+      <div class="attendance-options">
+        <label class="attendance-option">
+          <input type="radio" name="attendance" value="yes" required>
+          <span>참석</span>
+        </label>
+        <label class="attendance-option">
+          <input type="radio" name="attendance" value="no" required>
+          <span>불참</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div id="peopleCountField" class="form-field" hidden>
+      <label for="peopleCount">참석 인원</label>
+      <select
+        id="peopleCount"
+        class="form-select"
+        name="peopleCount"
+        disabled
+      >
+        <option value="1">1명</option>
+        <option value="2">2명</option>
+        <option value="3">3명</option>
+        <option value="4">4명</option>
+        <option value="5">5명</option>
+        <option value="6">6명</option>
+        <option value="7">7명</option>
+        <option value="8">8명</option>
+        <option value="9">9명</option>
+        <option value="10">10명</option>
+      </select>
+    </div>
+
+    <button id="rsvpSubmit" class="rsvp-submit" type="submit" disabled>
+      회신 보내기
+    </button>
+    <p id="rsvpStatus" class="rsvp-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
 
     <p class="signature">WITH LOVE</p>
   </main>
