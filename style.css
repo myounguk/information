@@ -70,7 +70,35 @@ a {
   font-weight: 700;
   letter-spacing: 0.2em;
 }
+/* 제목의 \n을 화면 줄바꿈으로 표시 */
+.hero h1 {
+  white-space: pre-line;
+}
 
+.leader-lines {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.leader-lines p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  font-size: clamp(0.9rem, 3.8vw, 1.05rem);
+  line-height: 1.6;
+}
+
+.leader-lines span {
+  color: var(--muted);
+}
+
+.leader-lines strong {
+  color: var(--gold);
+  font-weight: 700;
+}
 .hero h1 {
   max-width: 540px;
   margin: 0 auto;
