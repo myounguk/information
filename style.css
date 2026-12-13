@@ -314,7 +314,96 @@ a {
   border-radius: 12px;
   background: #fff;
 }
+.rsvp-form {
+  display: grid;
+  gap: 18px;
+}
 
+.form-note {
+  margin: -8px 0 18px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.form-field,
+.form-fieldset {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+}
+
+.form-field > span,
+.form-fieldset legend {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.form-fieldset {
+  padding: 0;
+  border: 0;
+}
+
+.form-fieldset legend {
+  margin-bottom: 9px;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #171615;
+  color: var(--text);
+  font: inherit;
+}
+
+.attendance-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.attendance-option {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.attendance-option input {
+  accent-color: var(--gold);
+}
+
+.rsvp-submit {
+  min-height: 54px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--gold);
+  color: var(--gold-dark);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rsvp-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.rsvp-status {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
 #rsvpSection {
   scroll-margin-top: 20px;
 }
