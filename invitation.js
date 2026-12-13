@@ -53,6 +53,19 @@ if (mottoElement) {
 
   let toastTimer;
   function showToast(message) {
+    $("bottomRsvp")?.addEventListener("click", () => {
+  const section = $("rsvpSection");
+
+  if (!section) {
+    showToast("참석 여부 양식 영역을 찾을 수 없습니다.");
+    return;
+  }
+
+  section.scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
+});
     const toast = $("toast");
     if (!toast) return;
 
