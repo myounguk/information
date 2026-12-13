@@ -6,11 +6,6 @@
   <meta name="theme-color" content="#292723">
   <meta name="description" content="소중한 분들을 초대합니다.">
 
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="모바일 초대장">
-  <meta property="og:description" content="소중한 분들을 초대합니다.">
-  <!-- 배포 후 카카오톡 미리보기 이미지를 설정하려면 og:image 태그를 추가하세요. -->
-
   <title>모바일 초대장</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./invitation.js" defer></script>
@@ -19,69 +14,95 @@
   <main class="page-shell">
     <header class="hero">
       <p class="eyebrow">YOU ARE INVITED</p>
-      <h1 id="eventTitle">새로운 시작을<br>함께 축하해주세요</h1>
-
-      <div class="event-meta">
-        <p id="eventDate" class="event-date"></p>
-        <p id="eventAddress" class="event-address"></p>
-      </div>
+      <h1 id="eventTitle">행사 제목</h1>
+      <p id="eventDate" class="event-date"></p>
+      <p id="eventAddress" class="event-address"></p>
     </header>
 
     <figure class="cover-frame">
       <img id="coverImage" alt="" hidden>
       <div id="coverFallback" class="cover-fallback">
-        <span class="flower-mark">✦</span>
+        <span class="flower-mark" aria-hidden="true">✦</span>
         <p>대표 사진을<br><strong>assets/cover.jpg</strong>로 넣어주세요</p>
       </div>
     </figure>
 
-    <nav class="quick-actions" aria-label="초대장 주요 기능">
-      <a id="mapButton" class="action-card" href="#">
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M20 10c0 5.2-8 11-8 11S4 15.2 4 10a8 8 0 1 1 16 0Z"/>
-          <circle cx="12" cy="10" r="2.5"/>
-        </svg>
-        <span>길찾기</span>
-      </a>
+    <section class="content-card message-card" aria-labelledby="messageHeading">
+      <p class="section-kicker">WELCOME</p>
+      <h2 id="messageHeading">모시는 글</h2>
+      <div class="ornament" aria-hidden="true">✦</div>
+      <p id="hostMessage"></p>
+    </section>
 
-      <a id="callButton" class="action-card" href="#">
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1Z"/>
-        </svg>
-        <span>연락하기</span>
-      </a>
+    <section class="content-card" aria-labelledby="detailsHeading">
+      <p class="section-kicker">EVENT DETAILS</p>
+      <h2 id="detailsHeading">행사 안내</h2>
 
-      <button id="calendarButton" class="action-card" type="button">
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <rect x="3" y="4.5" width="18" height="17" rx="2"/>
-          <path d="M8 2v5M16 2v5M3 9.5h18"/>
-        </svg>
-        <span>캘린더</span>
+      <dl class="details-list">
+        <div class="detail-row">
+          <dt>시간</dt>
+          <dd id="eventTime"></dd>
+        </div>
+
+        <div class="detail-row" id="contactRow">
+          <dt>문의</dt>
+          <dd>
+            <span id="contactName"></span>
+            <a id="phoneLink" class="inline-link" href="#" hidden>전화하기</a>
+          </dd>
+        </div>
+
+        <div class="detail-row" id="parkingRow" hidden>
+          <dt>주차</dt>
+          <dd id="parkingInfo"></dd>
+        </div>
+      </dl>
+
+      <button id="calendarButton" class="secondary-button" type="button">
+        캘린더에 저장
       </button>
+    </section>
 
-      <button id="shareButton" class="action-card" type="button">
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M12 16V3m0 0L7 8m5-5 5 5"/>
-          <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>
-        </svg>
-        <span>공유</span>
-      </button>
-    </nav>
+    <section class="content-card" aria-labelledby="locationHeading">
+      <p class="section-kicker">LOCATION</p>
+      <h2 id="locationHeading">오시는 길</h2>
+      <p id="locationAddress" class="location-address"></p>
 
-    <section class="closing-message">
-      <div class="divider" aria-hidden="true"></div>
-      <p id="eventMessage"></p>
+      <div class="map-actions">
+        <a id="naverMapButton" class="map-button" href="#">네이버 지도</a>
+        <a id="kakaoMapButton" class="map-button" href="#">카카오맵</a>
+      </div>
+    </section>
+
+    <section id="rsvpSection" class="content-card rsvp-card" aria-labelledby="rsvpHeading">
+      <p class="section-kicker">RSVP</p>
+      <h2 id="rsvpHeading">참석 여부</h2>
+      <p class="section-description">
+        참석 여부를 알려주시면 행사 준비에 큰 도움이 됩니다.
+      </p>
+
+      <p id="rsvpPlaceholder" class="rsvp-placeholder">
+        Google Forms를 연결하면 이곳에 참석 여부 양식이 표시됩니다.
+      </p>
+
+      <iframe
+        id="rsvpFrame"
+        class="rsvp-frame"
+        title="참석 여부 회신 양식"
+        loading="lazy"
+        hidden
+      ></iframe>
     </section>
 
     <p class="signature">WITH LOVE</p>
   </main>
 
   <div class="sticky-actions">
-    <button id="bottomShare" class="bottom-button bottom-button--outline" type="button">
-      초대장 보내기
+    <button id="bottomRsvp" class="bottom-button bottom-button--outline" type="button">
+      참석 여부 회신
     </button>
-    <button id="flowerButton" class="bottom-button bottom-button--primary" type="button">
-      꽃 보내기
+    <button id="bottomShare" class="bottom-button bottom-button--primary" type="button">
+      초대장 공유
     </button>
   </div>
 
