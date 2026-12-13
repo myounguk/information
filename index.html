@@ -3,39 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#292723">
-  <meta name="description" content="소중한 분들을 초대합니다.">
+  <meta name="theme-color" content="#f5f2ec">
+  <meta name="description" content="2026 DHC TOP 3기 8·9대 회장 이·취임식에 초대합니다.">
 
-  <title>모바일 초대장</title>
+  <title>2026 DHC TOP 3기 | 회장 이·취임식</title>
   <link rel="stylesheet" href="./style.css">
-  <script src="./invitation.js" defer></script>
-  <script type="module" src="./rsvp.js"></script>
 </head>
 <body>
   <main class="page-shell">
     <header class="hero">
       <p class="eyebrow">YOU ARE INVITED</p>
-      <h1 id="eventTitle">행사 제목</h1>
-<p id="eventMotto" class="event-motto" hidden></p>
-      <div class="leader-lines" aria-label="이임 및 취임 회장">
-  <p>
-    <span id="outgoingTitle"></span>
-    <strong id="outgoingName"></strong>
-  </p>
-  <p>
-    <span id="incomingTitle"></span>
-    <strong id="incomingName"></strong>
-  </p>
-</div>
-      <p id="eventDate" class="event-date"></p>
-      <p id="eventAddress" class="event-address"></p>
+
+      <h1 id="eventTitle">2026 DHC TOP 3기<br>8·9대 회장 이·취임식</h1>
+
+      <p id="eventMotto" class="event-motto" hidden></p>
+
+      <div id="leaderLines" class="leader-lines" hidden>
+        <p>
+          <span id="outgoingTitle"></span>
+          <strong id="outgoingName"></strong>
+        </p>
+        <p>
+          <span id="incomingTitle"></span>
+          <strong id="incomingName"></strong>
+        </p>
+      </div>
+
+      <p id="eventDate" class="event-date">행사 날짜를 입력해 주세요.</p>
+      <p id="eventAddressTop" class="event-address">행사 장소를 입력해 주세요.</p>
     </header>
 
     <figure class="cover-frame">
       <img id="coverImage" alt="" hidden>
+
       <div id="coverFallback" class="cover-fallback">
         <span class="flower-mark" aria-hidden="true">✦</span>
-        <p>대표 사진을<br><strong>loge.jpg</strong>로 넣어주세요</p>
+        <p>
+          저장소 최상위에<br>
+          <strong>logo.jpg</strong> 파일을 올려주세요.
+        </p>
       </div>
     </figure>
 
@@ -52,11 +58,11 @@
 
       <dl class="details-list">
         <div class="detail-row">
-          <dt>시간</dt>
+          <dt>일시</dt>
           <dd id="eventTime"></dd>
         </div>
 
-        <div class="detail-row" id="contactRow">
+        <div id="contactRow" class="detail-row" hidden>
           <dt>문의</dt>
           <dd>
             <span id="contactName"></span>
@@ -64,7 +70,7 @@
           </dd>
         </div>
 
-        <div class="detail-row" id="parkingRow" hidden>
+        <div id="parkingRow" class="detail-row" hidden>
           <dt>주차</dt>
           <dd id="parkingInfo"></dd>
         </div>
@@ -78,7 +84,7 @@
     <section class="content-card" aria-labelledby="locationHeading">
       <p class="section-kicker">LOCATION</p>
       <h2 id="locationHeading">오시는 길</h2>
-      <p id="locationAddress" class="location-address"></p>
+      <p id="locationAddress" class="location-address">행사 장소를 입력해 주세요.</p>
 
       <div class="map-actions">
         <a id="naverMapButton" class="map-button" href="#">네이버 지도</a>
@@ -86,71 +92,90 @@
       </div>
     </section>
 
-<section id="rsvpSection" class="content-card rsvp-card" aria-labelledby="rsvpHeading">
-  <p class="section-kicker">RSVP</p>
-  <h2 id="rsvpHeading">참석 여부</h2>
-  <p class="section-description">
-    회신해 주시면 행사 준비에 큰 도움이 됩니다.
-  </p>
-  <p class="form-note">
-    입력하신 성함과 참석 정보는 행사 준비 및 확인을 위해 저장됩니다.
-  </p>
+    <section id="rsvpSection" class="content-card rsvp-card" aria-labelledby="rsvpHeading">
+      <p class="section-kicker">RSVP</p>
+      <h2 id="rsvpHeading">참석 여부</h2>
 
-  <form id="rsvpForm" class="rsvp-form">
-    <label class="form-field" for="rsvpName">
-      <span>성함</span>
-      <input
-        id="rsvpName"
-        class="form-input"
-        name="name"
-        type="text"
-        maxlength="40"
-        autocomplete="name"
-        required
-      >
-    </label>
+      <p class="section-description">
+        회신해 주시면 행사 준비에 큰 도움이 됩니다.
+      </p>
 
-    <fieldset class="form-fieldset">
-      <legend>참석 여부</legend>
-      <div class="attendance-options">
-        <label class="attendance-option">
-          <input type="radio" name="attendance" value="yes" required>
-          <span>참석</span>
+      <form id="rsvpForm" class="rsvp-form">
+        <label class="form-field" for="rsvpName">
+          <span>성함</span>
+          <input
+            id="rsvpName"
+            class="form-input"
+            name="name"
+            type="text"
+            maxlength="40"
+            autocomplete="name"
+            required
+          >
         </label>
-        <label class="attendance-option">
-          <input type="radio" name="attendance" value="no" required>
-          <span>불참</span>
+
+        <fieldset class="form-fieldset">
+          <legend>참석 여부</legend>
+
+          <div class="attendance-options">
+            <label class="attendance-option">
+              <input type="radio" name="attendance" value="yes" required>
+              <span>참석</span>
+            </label>
+
+            <label class="attendance-option">
+              <input type="radio" name="attendance" value="no" required>
+              <span>불참</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="peopleCountField" class="form-field" hidden>
+          <label for="peopleCount">참석 인원</label>
+          <select
+            id="peopleCount"
+            class="form-select"
+            name="peopleCount"
+            disabled
+          >
+            <option value="1">1명</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명</option>
+            <option value="6">6명</option>
+            <option value="7">7명</option>
+            <option value="8">8명</option>
+            <option value="9">9명</option>
+            <option value="10">10명</option>
+          </select>
+        </div>
+
+        <p class="privacy-note">
+          성함, 참석 여부, 참석 인원은 행사 준비와 참석 확인에 사용됩니다.
+          응답 명단은 초대장 방문자에게 공개되지 않습니다.
+          행사 종료 후 주최자가 응답 정보를 삭제해 주세요.
+        </p>
+
+        <label class="consent-row">
+          <input id="privacyConsent" name="privacyConsent" type="checkbox" required>
+          <span>개인정보 수집·이용에 동의합니다.</span>
         </label>
-      </div>
-    </fieldset>
 
-    <div id="peopleCountField" class="form-field" hidden>
-      <label for="peopleCount">참석 인원</label>
-      <select
-        id="peopleCount"
-        class="form-select"
-        name="peopleCount"
-        disabled
-      >
-        <option value="1">1명</option>
-        <option value="2">2명</option>
-        <option value="3">3명</option>
-        <option value="4">4명</option>
-        <option value="5">5명</option>
-        <option value="6">6명</option>
-        <option value="7">7명</option>
-        <option value="8">8명</option>
-        <option value="9">9명</option>
-        <option value="10">10명</option>
-      </select>
-    </div>
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">비워두세요</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
 
-    <button id="rsvpSubmit" class="rsvp-submit" type="submit" disabled>
-      회신 보내기
-    </button>
-    <p id="rsvpStatus" class="rsvp-status" role="status" aria-live="polite"></p>
-  </form>
-</section>
+        <button id="rsvpSubmit" class="rsvp-submit" type="submit" disabled>
+          회신 보내기
+        </button>
+
+        <p id="rsvpStatus" class="rsvp-status" role="status" aria-live="polite">
+          회신 서비스를 준비하고 있습니다.
+        </p>
+      </form>
+    </section>
 
     <p class="signature">WITH LOVE</p>
   </main>
@@ -159,11 +184,15 @@
     <button id="bottomRsvp" class="bottom-button bottom-button--outline" type="button">
       참석 여부 회신
     </button>
+
     <button id="bottomShare" class="bottom-button bottom-button--primary" type="button">
       초대장 공유
     </button>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./invitation.js"></script>
+  <script type="module" src="./rsvp.js"></script>
 </body>
 </html>
