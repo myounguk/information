@@ -17,7 +17,7 @@ window.INVITATION = {
   contactName: "문의",
   phone: "010-2103-0966",
   parkingInfo: "주차 공간이 다소 협소하오니 너른 양해 부탁드립니다.",
-  image: "assets/cover.jpg",
+  image: "loge.jpg",
   imageAlt: "행사 장소 사진",
 
   firebaseConfig: {
