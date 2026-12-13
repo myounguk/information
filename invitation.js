@@ -10,18 +10,18 @@ window.INVITATION = {
   incomingTitle: "DHC TOP 9대 취임회장",
   incomingName: "이정영",
 
-  hostMessage: "모시는 글을 여기에 입력해 주세요.\n초대의 말씀을 상황에 맞게 수정하면 됩니다.",
+  hostMessage: "여러분들을 정중히 모시고자 합니다.",
 
   // 예: "2026-12-17T11:00:00+09:00"
-  startAt: "",
-  endAt: "",
+  startAt: "2026-12-17T18:00:00+09:00",
+  endAt: "2026-12-17T20:00:00+09:00",
 
-  address: "",
+  address: "대구광역시 수성구 청수로 115 도도모",
   mapQuery: "",
 
-  contactName: "",
-  phone: "",
-  parkingInfo: "",
+  contactName: "도도모",
+  phone: "053-766-6700",
+  parkingInfo: "주차 공간이 다소 협소하오니 너른 양해 부탁드립니다.",
 
   // logo.jpg가 저장소 최상위에 있어야 합니다.
   image: "./logo.jpg",
