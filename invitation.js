@@ -1,30 +1,39 @@
-// 행사마다 이 설정 부분의 내용만 바꾸면 됩니다.
+// 행사마다 이 설정을 수정합니다.
 window.INVITATION = {
   eventId: "dhc-top-2026-89-inauguration",
 
   title: "2026 DHC TOP 3기\n8·9대 회장 이·취임식",
   motto: "감동3기",
+
   outgoingTitle: "DHC TOP 8대 이임회장",
   outgoingName: "정준수",
   incomingTitle: "DHC TOP 9대 취임회장",
   incomingName: "이정영",
 
-  hostMessage: "여러분을 정중히 모시고자 합니다.",
-  startAt: "2026-12-17T18:00:00+09:00",
-  endAt: "2026-12-17T20:00:00+09:00",
-  address: "대구광역시 수성구 청수로 115 도도모",
-  mapQuery: "",
-  contactName: "문의",
-  phone: "010-2103-0966",
-  parkingInfo: "주차 공간이 다소 협소하오니 너른 양해 부탁드립니다.",
-  image: "loge.jpg",
-  imageAlt: "행사 장소 사진",
+  hostMessage: "모시는 글을 여기에 입력해 주세요.\n초대의 말씀을 상황에 맞게 수정하면 됩니다.",
 
+  // 예: "2026-12-17T11:00:00+09:00"
+  startAt: "",
+  endAt: "",
+
+  address: "",
+  mapQuery: "",
+
+  contactName: "",
+  phone: "",
+  parkingInfo: "",
+
+  // logo.jpg가 저장소 최상위에 있어야 합니다.
+  image: "./logo.jpg",
+  imageFit: "contain",
+  imageAlt: "DHC TOP 감동3기 로고",
+
+  // Firebase 콘솔에서 웹 앱 설정값을 복사해 입력하세요.
   firebaseConfig: {
-    apiKey: "Firebase 콘솔에서 복사",
-    authDomain: "information-d8a4d.firebaseapp.com",
-    projectId: "information-d8a4d",
-    appId: "1:1074962948727:web:82328ef034a640b4d2dc72"
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    appId: "YOUR_APP_ID"
   }
 };
 
@@ -32,75 +41,34 @@ window.INVITATION = {
   const config = window.INVITATION || {};
   const $ = (id) => document.getElementById(id);
 
-  const setText = (id, value) => {
+  function setText(id, value) {
     const element = $(id);
     if (element) element.textContent = value;
-  };
-
-  const title = String(config.title || "행사 제목");
-  const plainTitle = title.replace(/\s*\n\s*/g, " ").trim();
-  const hostMessage = String(config.hostMessage || "모시는 글을 입력해 주세요.");
-  const address = String(config.address || "").trim();
-
-  document.title = `${plainTitle} | 모바일 초대장`;
-  setText("eventTitle", title);
-
-const mottoElement = $("eventMotto");
-if (mottoElement) {
-  mottoElement.textContent = String(config.motto || "").trim();
-  mottoElement.hidden = !mottoElement.textContent;
-}
-
-  let toastTimer;
-  function showToast(message) {
-    $("bottomRsvp")?.addEventListener("click", () => {
-  const section = $("rsvpSection");
-
-  if (!section) {
-    showToast("참석 여부 양식 영역을 찾을 수 없습니다.");
-    return;
   }
 
-  section.scrollIntoView({
-    behavior: "smooth",
-    block: "start",
-  });
-});
-    const toast = $("toast");
-    if (!toast) return;
-
-    toast.textContent = message;
-    toast.classList.add("is-visible");
-    window.clearTimeout(toastTimer);
-
-    toastTimer = window.setTimeout(() => {
-      toast.classList.remove("is-visible");
-    }, 2500);
-  }
-
-  function toDate(value) {
+  function parseDate(value) {
     if (!value) return null;
+
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? null : date;
   }
-
-  // startAt이 새 설정이며, config.date는 이전 버전과의 호환용입니다.
-  const startDate = toDate(config.startAt || config.date);
-  const endDate = toDate(config.endAt);
-  let dateLabel = "";
 
   function getSeoulDateParts(date) {
     const parts = new Intl.DateTimeFormat("en-US", {
       timeZone: "Asia/Seoul",
       year: "numeric",
       month: "2-digit",
-      day: "2-digit",
+      day: "2-digit"
     }).formatToParts(date);
 
     const result = {};
+
     for (const part of parts) {
-      if (part.type !== "literal") result[part.type] = Number(part.value);
+      if (part.type !== "literal") {
+        result[part.type] = Number(part.value);
+      }
     }
+
     return result;
   }
 
@@ -114,17 +82,79 @@ if (mottoElement) {
       timeZone: "Asia/Seoul",
       hour: "2-digit",
       minute: "2-digit",
-      hourCycle: "h23",
+      hourCycle: "h23"
     }).format(date);
   }
 
   function isSameSeoulDay(first, second) {
     const a = getSeoulDateParts(first);
     const b = getSeoulDateParts(second);
-    return a.year === b.year && a.month === b.month && a.day === b.day;
+
+    return (
+      a.year === b.year &&
+      a.month === b.month &&
+      a.day === b.day
+    );
   }
 
-  // 시작 날짜와 D-day 표시
+  const title = String(config.title || "행사 제목");
+  const plainTitle = title.replace(/\s*\n\s*/g, " ").trim();
+  const hostMessage = String(config.hostMessage || "모시는 글을 입력해 주세요.");
+  const address = String(config.address || "").trim();
+  const startDate = parseDate(config.startAt);
+  const endDate = parseDate(config.endAt);
+
+  document.title = `${plainTitle} | 모바일 초대장`;
+  setText("eventTitle", title);
+  setText("hostMessage", hostMessage);
+
+  const mottoElement = $("eventMotto");
+  if (mottoElement) {
+    mottoElement.textContent = String(config.motto || "").trim();
+    mottoElement.hidden = !mottoElement.textContent;
+  }
+
+  setText(
+    "outgoingTitle",
+    String(config.outgoingTitle || "")
+  );
+  setText(
+    "outgoingName",
+    String(config.outgoingName || "")
+  );
+  setText(
+    "incomingTitle",
+    String(config.incomingTitle || "")
+  );
+  setText(
+    "incomingName",
+    String(config.incomingName || "")
+  );
+
+  const leaderLines = $("leaderLines");
+  if (leaderLines) {
+    const hasLeaderInfo = [
+      config.outgoingTitle,
+      config.outgoingName,
+      config.incomingTitle,
+      config.incomingName
+    ].some((value) => String(value || "").trim());
+
+    leaderLines.hidden = !hasLeaderInfo;
+  }
+
+  setText(
+    "eventAddressTop",
+    address || "행사 장소를 invitation.js에 입력해 주세요."
+  );
+  setText(
+    "locationAddress",
+    address || "행사 장소를 invitation.js에 입력해 주세요."
+  );
+
+  // 날짜와 D-day
+  let shareDateText = "";
+
   if (startDate) {
     const eventParts = getSeoulDateParts(startDate);
     const todayParts = getSeoulDateParts(new Date());
@@ -138,7 +168,7 @@ if (mottoElement) {
 
     const weekday = new Intl.DateTimeFormat("ko-KR", {
       timeZone: "Asia/Seoul",
-      weekday: "short",
+      weekday: "short"
     }).format(startDate).replace("요일", "");
 
     const countdown =
@@ -146,63 +176,78 @@ if (mottoElement) {
       dayDifference === 0 ? "D-DAY" :
       `D+${Math.abs(dayDifference)}`;
 
-    dateLabel =
+    shareDateText =
       `${formatKoreanDate(startDate)} (${weekday}) ` +
       `${formatKoreanTime(startDate)} · ${countdown}`;
 
-    setText("eventDate", dateLabel);
+    setText("eventDate", shareDateText);
 
-    let timeLabel = formatKoreanTime(startDate);
+    let timeText = `${formatKoreanTime(startDate)}부터`;
 
     if (endDate && endDate > startDate) {
-      const endLabel = isSameSeoulDay(startDate, endDate)
-        ? formatKoreanTime(endDate)
-        : `${formatKoreanDate(endDate)} ${formatKoreanTime(endDate)}`;
-
-      timeLabel += ` ~ ${endLabel}`;
-    } else {
-      timeLabel += "부터";
+      if (isSameSeoulDay(startDate, endDate)) {
+        timeText =
+          `${formatKoreanTime(startDate)} ~ ${formatKoreanTime(endDate)}`;
+      } else {
+        timeText =
+          `${formatKoreanDate(startDate)} ${formatKoreanTime(startDate)} ~ ` +
+          `${formatKoreanDate(endDate)} ${formatKoreanTime(endDate)}`;
+      }
     }
 
-    setText("eventTime", timeLabel);
-    setText("outgoingTitle", config.outgoingTitle || "");
-    setText("outgoingName", config.outgoingName || "");
-    setText("incomingTitle", config.incomingTitle || "");
-    setText("incomingName", config.incomingName || "");
+    setText("eventTime", timeText);
   } else {
-    setText("eventDate", "시작 일시를 invitation.js에서 확인해 주세요.");
-    setText("eventTime", "시작·종료 시간을 확인해 주세요.");
+    setText("eventDate", "행사 날짜와 시간을 invitation.js에 입력해 주세요.");
+    setText("eventTime", "시작 및 종료 시간을 입력해 주세요.");
   }
 
-  // 대표 사진이 없거나 파일을 찾지 못하면 안내 문구를 표시합니다.
+  // 대표 이미지
   const coverImage = $("coverImage");
   const coverFallback = $("coverFallback");
 
   if (coverImage && coverFallback) {
     coverImage.alt = String(config.imageAlt || plainTitle);
 
-    coverImage.addEventListener("load", () => {
+    if (config.imageFit === "contain") {
+      coverImage.classList.add("image-contain");
+    }
+
+    const showImage = () => {
       coverImage.hidden = false;
       coverFallback.hidden = true;
-    });
+    };
 
-    coverImage.addEventListener("error", () => {
+    const showFallback = () => {
       coverImage.hidden = true;
       coverFallback.hidden = false;
-    });
+    };
+
+    coverImage.addEventListener("load", showImage);
+    coverImage.addEventListener("error", showFallback);
 
     if (config.image) {
       coverImage.src = config.image;
+
+      // 이미지가 이미 로드된 경우에도 화면을 올바르게 갱신합니다.
+      if (coverImage.complete) {
+        if (coverImage.naturalWidth > 0) {
+          showImage();
+        } else {
+          showFallback();
+        }
+      }
+    } else {
+      showFallback();
     }
   }
 
-  // 연락처와 주차 안내
+  // 연락처와 주차 정보
   const contactName = String(config.contactName || "").trim();
   const phone = String(config.phone || "").trim();
   const contactRow = $("contactRow");
   const phoneLink = $("phoneLink");
 
-  setText("contactName", contactName);
+  setText("contactName", contactName || (phone ? "문의" : ""));
 
   if (contactRow) {
     contactRow.hidden = !contactName && !phone;
@@ -218,23 +263,15 @@ if (mottoElement) {
   }
 
   const parkingInfo = String(config.parkingInfo || "").trim();
-  const parkingRow = $("parkingRow");
   setText("parkingInfo", parkingInfo);
 
+  const parkingRow = $("parkingRow");
   if (parkingRow) {
     parkingRow.hidden = !parkingInfo;
   }
 
-  // 주소 검색 링크는 네이버·카카오 지도 API 키 없이 사용할 수 있습니다.
-  const mapQuery = String(config.mapQuery || address).trim();
-  const placeholderAddresses = [
-    "",
-    "행사 주소",
-    "주소를 입력해 주세요",
-    "주소를 입력해 주세요.",
-  ];
-
-  function setMapLink(id, url) {
+  // 네이버 지도·카카오맵 검색 링크
+  function configureMapLink(id, url) {
     const link = $(id);
     if (!link) return;
 
@@ -242,10 +279,12 @@ if (mottoElement) {
       link.href = "#";
       link.classList.add("is-disabled");
       link.setAttribute("aria-disabled", "true");
+
       link.addEventListener("click", (event) => {
         event.preventDefault();
-        showToast("invitation.js에 행사 주소를 입력해 주세요.");
+        showToast("행사 주소를 invitation.js에 입력해 주세요.");
       });
+
       return;
     }
 
@@ -254,60 +293,52 @@ if (mottoElement) {
     link.rel = "noopener noreferrer";
   }
 
-  const hasMapQuery = !placeholderAddresses.includes(mapQuery);
+  const mapQuery = String(config.mapQuery || address).trim();
 
-  setMapLink(
+  configureMapLink(
     "naverMapButton",
-    hasMapQuery
+    mapQuery
       ? `https://map.naver.com/p/search/${encodeURIComponent(mapQuery)}`
       : ""
   );
 
-  setMapLink(
+  configureMapLink(
     "kakaoMapButton",
-    hasMapQuery
+    mapQuery
       ? `https://map.kakao.com/link/search/${encodeURIComponent(mapQuery)}`
       : ""
   );
 
-  // 참석 여부 Google Forms 삽입
-  const rsvpFrame = $("rsvpFrame");
-  const rsvpPlaceholder = $("rsvpPlaceholder");
-  const formUrl = String(config.googleFormEmbedUrl || "").trim();
+  // 안내 메시지
+  const toast = $("toast");
+  let toastTimer;
 
-  if (rsvpFrame && rsvpPlaceholder) {
-    if (!formUrl) {
-      rsvpPlaceholder.textContent =
-        "Google Forms의 삽입 URL을 invitation.js에 입력하면 이곳에 회신 양식이 표시됩니다.";
-    } else {
-      try {
-        const url = new URL(formUrl);
+  function showToast(message) {
+    if (!toast) return;
 
-        if (
-          url.protocol !== "https:" ||
-          url.hostname !== "docs.google.com" ||
-          !url.pathname.startsWith("/forms/")
-        ) {
-          throw new Error("Google Forms 삽입 URL이 아닙니다.");
-        }
+    toast.textContent = message;
+    toast.classList.add("is-visible");
 
-        url.searchParams.set("embedded", "true");
-        rsvpFrame.src = url.toString();
-        rsvpFrame.hidden = false;
-        rsvpPlaceholder.hidden = true;
-      } catch {
-        rsvpPlaceholder.textContent =
-          "Google Forms에서 복사한 삽입 URL인지 확인해 주세요.";
-      }
-    }
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toast.classList.remove("is-visible");
+    }, 2500);
   }
+
+  // 참석 회신 버튼을 누르면 RSVP 양식으로 이동
+  $("bottomRsvp")?.addEventListener("click", () => {
+    $("rsvpSection")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
 
   // 초대장 공유
   async function shareInvitation() {
     const shareData = {
       title: plainTitle,
-      text: `${dateLabel}\n${address}`.trim(),
-      url: window.location.href,
+      text: `${shareDateText}\n${address}`.trim(),
+      url: window.location.href
     };
 
     if (navigator.share) {
@@ -328,17 +359,8 @@ if (mottoElement) {
   }
 
   $("bottomShare")?.addEventListener("click", shareInvitation);
-  $("shareButton")?.addEventListener("click", shareInvitation);
 
-  // 참석 회신 버튼을 누르면 Google Forms 영역으로 이동합니다.
-  $("bottomRsvp")?.addEventListener("click", () => {
-    $("rsvpSection")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  });
-
-  // 시작·종료 시각을 이용해 캘린더 파일을 만듭니다.
+  // 캘린더 파일 생성
   function escapeIcs(value) {
     return String(value)
       .replace(/\\/g, "\\\\")
@@ -353,7 +375,7 @@ if (mottoElement) {
 
   $("calendarButton")?.addEventListener("click", () => {
     if (!startDate) {
-      showToast("invitation.js에 시작 일시를 입력해 주세요.");
+      showToast("행사 시작 시간을 invitation.js에 입력해 주세요.");
       return;
     }
 
@@ -362,15 +384,16 @@ if (mottoElement) {
       return;
     }
 
-    const calendarEnd = endDate || new Date(startDate.getTime() + 2 * 60 * 60 * 1000);
+    const calendarEnd = endDate ||
+      new Date(startDate.getTime() + 2 * 60 * 60 * 1000);
 
     const lines = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Mobile Invitation//KO",
+      "PRODID:-//DHC TOP Invitation//KO",
       "CALSCALE:GREGORIAN",
       "BEGIN:VEVENT",
-      `UID:${Date.now()}@mobile-invitation`,
+      `UID:${Date.now()}@dhc-top-invitation`,
       `DTSTAMP:${formatIcsDate(new Date())}`,
       `DTSTART:${formatIcsDate(startDate)}`,
       `DTEND:${formatIcsDate(calendarEnd)}`,
@@ -379,26 +402,22 @@ if (mottoElement) {
       `LOCATION:${escapeIcs(address)}`,
       `URL:${escapeIcs(window.location.href)}`,
       "END:VEVENT",
-      "END:VCALENDAR",
+      "END:VCALENDAR"
     ];
 
     const blob = new Blob([lines.join("\r\n")], {
-      type: "text/calendar;charset=utf-8",
+      type: "text/calendar;charset=utf-8"
     });
 
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
+
     link.href = url;
-    link.download = "invitation.ics";
+    link.download = "dhc-top-invitation.ics";
     document.body.appendChild(link);
     link.click();
     link.remove();
 
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
-  .cover-frame img.image-contain {
-  object-fit: contain;
-  padding: 16px;
-  background: #fff;
-}
 })();
