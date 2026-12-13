@@ -3,6 +3,7 @@ window.INVITATION = {
   eventId: "dhc-top-2026-89-inauguration",
 
   title: "2026 DHC TOP 3기\n8·9대 회장 이·취임식",
+  motto: "감동3기",
   outgoingTitle: "DHC TOP 8대 이임회장",
   outgoingName: "정준수",
   incomingTitle: "DHC TOP 9대 취임회장",
@@ -43,9 +44,12 @@ window.INVITATION = {
 
   document.title = `${plainTitle} | 모바일 초대장`;
   setText("eventTitle", title);
-  setText("hostMessage", hostMessage);
-  setText("eventAddress", address || "주소를 입력해 주세요");
-  setText("locationAddress", address || "주소를 입력해 주세요");
+
+const mottoElement = $("eventMotto");
+if (mottoElement) {
+  mottoElement.textContent = String(config.motto || "").trim();
+  mottoElement.hidden = !mottoElement.textContent;
+}
 
   let toastTimer;
   function showToast(message) {
