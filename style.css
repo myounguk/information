@@ -525,3 +525,88 @@ select:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+:root {
+  color-scheme: light;
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --line: #b8ad9e;
+  --text: #211c17;
+  --muted: #4f463c;
+  --gold: #704610;
+  --gold-dark: #211c17;
+}
+
+body {
+  color: var(--text);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(112, 70, 16, 0.06), transparent 34rem),
+    var(--bg);
+}
+
+.content-card,
+.action-card,
+.attendance-option,
+.rsvp-placeholder {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.cover-frame {
+  background: #eee8df;
+}
+
+.cover-fallback {
+  color: var(--muted);
+  background: #eee8df;
+}
+
+.event-address,
+.location-address,
+.detail-row dt,
+.section-description,
+.form-note,
+.leader-lines span {
+  color: var(--muted);
+}
+
+.form-input,
+.form-select {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.map-button,
+.inline-link,
+.leader-lines strong,
+.event-motto,
+.rsvp-status {
+  color: var(--gold);
+}
+
+.bottom-button--outline {
+  background: var(--surface);
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.bottom-button--primary,
+.rsvp-submit {
+  background: var(--gold);
+  color: #fff;
+}
+
+.sticky-actions {
+  background: linear-gradient(
+    to bottom,
+    rgba(247, 245, 240, 0),
+    rgba(247, 245, 240, 0.95) 30%,
+    rgba(247, 245, 240, 0.99)
+  );
+}
+
+.toast {
+  background: #211c17;
+  color: #fff;
+}
