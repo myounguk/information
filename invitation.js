@@ -383,4 +383,9 @@ if (mottoElement) {
 
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
+  .cover-frame img.image-contain {
+  object-fit: contain;
+  padding: 16px;
+  background: #fff;
+}
 })();
