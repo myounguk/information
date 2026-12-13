@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="2026 DHC TOP 3기 8·9대 회장 이·취임식">
   <meta property="og:description" content="감동3기 | 여러분들을 정중히 모시고자 합니다.">
-  <meta property="og:image" content="./DC.jpg">
+  <meta property="og:image" content="./logo.jpg">
 
   <!-- Tailwind CSS & FontAwesome Icons -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -17,7 +17,7 @@
   
   <!-- 웹폰트 (Pretendard & Noto Serif KR) -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -86,43 +86,48 @@
   <!-- 메인 모바일 컨테이너 -->
   <main class="w-full max-w-[460px] bg-paper min-h-screen shadow-2xl relative flex flex-col pb-12 overflow-hidden border-x border-stone-200">
 
-    <!-- ==================== [상단 커버 헤더: 배경 이미지 + DC.jpg] ==================== -->
-    <header class="relative bg-navy-950 text-white pt-14 pb-14 px-6 text-center overflow-hidden min-h-[460px] flex flex-col justify-center items-center">
+    <!-- ==================== [상단 커버 헤더: 배경 이미지 풀스크린 + 텍스트 강조] ==================== -->
+    <header class="relative bg-navy-950 text-white pt-20 pb-16 px-6 text-center overflow-hidden min-h-[440px] flex flex-col justify-center items-center">
       
       <!-- 1. 바탕 배경 이미지 레이어 -->
       <div class="absolute inset-0 z-0">
-        <!-- 기본 고급 호텔 연회홀/보케 사진 (필요시 local 파일로 변경 가능) -->
         <img id="header-bg-img" 
-             src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80" 
+             src="./logo.jpg" 
              alt="배경" 
-             class="w-full h-full object-cover scale-105 filter brightness-75">
-        <!-- 텍스트 가독성을 높이는 딥 네이비 그라데이션 오버레이 -->
-        <div class="absolute inset-0 bg-gradient-to-b from-navy-950/85 via-navy-950/70 to-navy-950"></div>
+             class="w-full h-full object-cover scale-105 filter brightness-[0.32] contrast-110"
+             onerror="this.src='https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80'">
+        <!-- 가독성 향상 딥네이비/블랙 비네팅 오버레이 -->
+        <div class="absolute inset-0 bg-gradient-to-b from-navy-950/90 via-navy-950/70 to-navy-950"></div>
         <div class="absolute inset-0 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:24px_24px] opacity-15"></div>
       </div>
 
       <!-- 2. 전면 콘텐츠 -->
-      <div class="relative z-10 flex flex-col items-center w-full">
+      <div class="relative z-10 flex flex-col items-center w-full max-w-sm">
         
         <!-- 슬로건 배지 -->
-        <div class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full border border-gold-500/50 bg-black/40 text-gold-200 text-xs tracking-widest font-medium mb-6 backdrop-blur-md shadow-md">
-          <i class="fa-solid fa-crown text-[11px] text-amber-400"></i>
+        <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-gold-500/50 bg-black/40 text-gold-200 text-xs tracking-widest font-medium mb-6 backdrop-blur-md shadow-lg">
+          <i class="fa-solid fa-crown text-[10px] text-amber-400"></i>
           <span id="txt-motto">감동3기</span>
         </div>
 
-        <!-- 가운데 DC.jpg 이미지 프레임 (골드 테두리 + 그림자) -->
-       
-          <!-- 은은한 골드 글로우 효과 -->
-          <div class="absolute -inset-1 bg-gradient-to-r from-gold-500 to-amber-300 rounded-2xl blur-md opacity-25 -z-10"></div>
+        <!-- 골드 엠블럼 심볼 장식 -->
+        <div class="text-gold-500/80 mb-5 flex items-center justify-center gap-3">
+          <span class="w-8 h-[1px] bg-gold-500/40"></span>
+          <i class="fa-solid fa-award text-xl text-gold-500"></i>
+          <span class="w-8 h-[1px] bg-gold-500/40"></span>
         </div>
 
-        <!-- 메인 타이틀 -->
-        <h1 id="txt-title" class="font-serif-kr text-2xl font-bold leading-relaxed tracking-tight text-white mb-4 drop-shadow-md">
+        <!-- 메인 타이틀 (시원하고 품격 있는 크기) -->
+        <h1 id="txt-title" class="font-serif-kr text-[26px] sm:text-[28px] font-extrabold leading-tight tracking-tight text-white mb-6 drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">
           2026 DHC TOP 3기<br>8·9대 회장 이·취임식
         </h1>
 
+        <p class="text-xs text-gold-100/90 font-light tracking-wide mb-6">
+          여러분들을 정중히 모시고자 합니다.
+        </p>
+
         <!-- D-Day 및 일시 안내 배지 -->
-        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-black/40 border border-white/15 text-xs text-stone-200 backdrop-blur-md shadow-inner">
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-black/50 border border-white/15 text-xs text-stone-200 backdrop-blur-md shadow-inner">
           <span id="txt-dday" class="font-bold text-amber-300 bg-amber-400/20 px-2 py-0.5 rounded border border-amber-400/30">D-Day</span>
           <span id="txt-date-header">2026. 12. 17 (목) 오후 6시</span>
         </div>
@@ -332,6 +337,7 @@
       <!-- 관리자 실시간 대시보드 -->
       <div id="admin-dashboard-view" class="hidden flex-1 flex flex-col overflow-hidden">
         
+        <!-- 통계 박스 -->
         <div class="p-4 bg-stone-50 border-b border-stone-200 grid grid-cols-3 gap-2 text-center text-xs shrink-0">
           <div class="bg-white p-2.5 rounded-xl border border-stone-200 shadow-sm">
             <div class="text-stone-400 text-[11px]">총 응답</div>
@@ -347,17 +353,27 @@
           </div>
         </div>
 
+        <!-- 필터 / 엑셀 / 초기화 버튼 툴바 -->
         <div class="p-3 bg-white border-b border-stone-200 flex justify-between items-center gap-2 shrink-0">
           <div class="flex gap-1 text-xs">
             <button onclick="filterRsvp('all')" class="px-2.5 py-1 rounded-lg bg-navy-900 text-white font-medium filter-btn" data-filter="all">전체</button>
             <button onclick="filterRsvp('참석')" class="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 hover:bg-stone-200 font-medium filter-btn" data-filter="참석">참석</button>
             <button onclick="filterRsvp('불참')" class="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 hover:bg-stone-200 font-medium filter-btn" data-filter="불참">불참</button>
           </div>
-          <button onclick="exportToCSV()" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1 transition">
-            <i class="fa-solid fa-file-excel"></i> 엑셀 저장
-          </button>
+          
+          <div class="flex items-center gap-1.5">
+            <!-- 데이터 초기화 버튼 -->
+            <button onclick="clearAllData()" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-lg text-xs font-semibold flex items-center gap-1 transition" title="테스트 데이터 전체 삭제">
+              <i class="fa-solid fa-trash-arrow-up"></i> 초기화
+            </button>
+            <!-- 엑셀 내보내기 버튼 -->
+            <button onclick="exportToCSV()" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1 transition">
+              <i class="fa-solid fa-file-excel"></i> 엑셀 저장
+            </button>
+          </div>
         </div>
 
+        <!-- 리스트 영역 -->
         <div class="flex-1 overflow-y-auto p-4 space-y-2" id="admin-rsvp-list">
           <div class="text-center py-10 text-xs text-stone-400">데이터를 불러오는 중입니다...</div>
         </div>
@@ -392,11 +408,9 @@
       phone: "053-766-6700",
       parkingInfo: "주차 공간이 다소 협소하오니 대중교통 이용 또는 너른 양해 부탁드립니다.",
       
-      // 이미지 설정
-      image: "./DHC.jpg", // 중앙에 들어갈 이미지 (DC.jpg)
-      bgImage: "logo.jpg", // 상단 바탕 이미지 (원할 시 './bg.jpg' 등으로 변경 가능)
-
-      adminPin: "1217", // 관리자 모드 비밀번호
+      // 상단 배경 이미지 (동일 폴더의 logo.jpg 사용)
+      bgImage: "./logo.jpg", 
+      adminPin: "1217", // 관리자 PIN 비밀번호
 
       firebaseConfig: {
         apiKey: "AIzaSyC-O8Z7FFzwULPrWk9FndozQsgosUhVfqk",
@@ -423,10 +437,7 @@
     document.getElementById('txt-parking').innerHTML = `<i class="fa-solid fa-square-parking mr-1"></i> ${data.parkingInfo}`;
     document.getElementById('btn-phone').href = `tel:${data.phone}`;
 
-    // 이미지 바인딩
-    if (data.image) {
-      document.getElementById('img-center').src = data.image;
-    }
+    // 배경 이미지 설정
     if (data.bgImage) {
       document.getElementById('header-bg-img').src = data.bgImage;
     }
@@ -673,6 +684,7 @@
       renderRsvpList();
     }
 
+    // 단일 항목 삭제
     async function deleteRsvp(id) {
       if (!confirm("이 항목을 정말 삭제하시겠습니까?")) return;
       try {
@@ -683,6 +695,41 @@
       }
     }
 
+    // ==================== [테스트 데이터 전체 초기화 함수] ====================
+    async function clearAllData() {
+      if (!confirm("⚠️ 경고: 지금까지 등록된 모든 [참석자 명단] 및 [축하 메시지]가 영구 삭제됩니다.\n\n정말 전체 초기화하시겠습니까?")) {
+        return;
+      }
+
+      const confirmText = prompt("실행을 위해 아래에 '초기화'를 정확히 입력해주세요:");
+      if (confirmText !== "초기화") {
+        showToast("초기화가 취소되었습니다.");
+        return;
+      }
+
+      showToast("데이터 초기화 진행 중...");
+
+      try {
+        const batch = db.batch();
+
+        // 1. 참석자 명단(rsvps) 삭제
+        const rsvpsSnap = await db.collection("events").doc(data.eventId).collection("rsvps").get();
+        rsvpsSnap.forEach((doc) => batch.delete(doc.ref));
+
+        // 2. 축하 메시지(messages) 삭제
+        const messagesSnap = await db.collection("events").doc(data.eventId).collection("messages").get();
+        messagesSnap.forEach((doc) => batch.delete(doc.ref));
+
+        await batch.commit();
+
+        showToast("모든 테스트 데이터가 초기화되었습니다.");
+      } catch (err) {
+        console.error("초기화 오류:", err);
+        alert("데이터 초기화 중 오류가 발생했습니다: " + err.message);
+      }
+    }
+
+    // 엑셀(CSV) 내보내기
     function exportToCSV() {
       if (allRsvpData.length === 0) {
         alert("다운로드할 데이터가 없습니다.");
