@@ -1,15 +1,21 @@
 // 행사마다 이 설정 부분의 내용만 바꾸면 됩니다.
 window.INVITATION = {
-  title: "2026 DHC TOP 3기 8.9대 회장 이.취임식",
-  hostMessage: "여러분을 정중히 모시고자 합니다.",
-  startAt: "2026-12-17T18:00:00+09:00",
-  endAt: "2026-12-17T20:00:00+09:00",
+  title: "2026 DHC TOP 3기\n8·9대 회장 이·취임식",
+
+  outgoingTitle: "DHC TOP 8대 이임회장",
+  outgoingName: "정준수",
+  incomingTitle: "DHC TOP 9대 취임회장",
+  incomingName: "이정영",
+
+  hostMessage: "모시는 글을 여기에 입력하세요.\n줄바꿈도 가능합니다.",
+  startAt: "2026-12-17T11:00:00+09:00",
+  endAt: "2026-12-17T14:00:00+09:00",
   address: "행사 주소",
-  mapQuery: "대구광역시 수성구 도도모(2층)", // 지도 검색 결과를 지정하고 싶으면 장소명이나 주소 입력
+  mapQuery: "",
   contactName: "문의",
   phone: "",
   parkingInfo: "",
-  googleFormEmbedUrl: "", // Google Forms의 삽입 URL
+  googleFormEmbedUrl: "",
   image: "assets/cover.jpg",
   imageAlt: "행사 장소 사진",
 };
