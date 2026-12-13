@@ -30,10 +30,10 @@ window.INVITATION = {
 
   // Firebase 콘솔에서 웹 앱 설정값을 복사해 입력하세요.
   firebaseConfig: {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    appId: "YOUR_APP_ID"
+    apiKey: "AIzaSyC-O8Z7FFzwULPrWk9FndozQsgosUhVfqk",
+    authDomain: "information-d8a4d.firebaseapp.com",
+    projectId: "information-d8a4d",
+    appId: "1:1074962948727:web:82328ef034a640b4d2dc72"
   }
 };
 
