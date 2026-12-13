@@ -29,12 +29,14 @@ window.INVITATION = {
   imageAlt: "DHC TOP 감동3기 로고",
 
   // Firebase 콘솔에서 웹 앱 설정값을 복사해 입력하세요.
-  firebaseConfig: {
-    apiKey: "AIzaSyC-O8Z7FFzwULPrWk9FndozQsgosUhVfqk",
-    authDomain: "information-d8a4d.firebaseapp.com",
-    projectId: "information-d8a4d",
-    appId: "1:1074962948727:web:82328ef034a640b4d2dc72"
-  }
+  const firebaseConfig = {
+  apiKey: "AIzaSyC-O8Z7FFzwULPrWk9FndozQsgosUhVfqk",
+  authDomain: "information-d8a4d.firebaseapp.com",
+  projectId: "information-d8a4d",
+  storageBucket: "information-d8a4d.firebasestorage.app",
+  messagingSenderId: "1074962948727",
+  appId: "1:1074962948727:web:82328ef034a640b4d2dc72",
+  measurementId: "G-XSGDFNJ2E4"
 };
 
 (() => {
