@@ -1,198 +1,424 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f2ec">
-  <meta name="description" content="2026 DHC TOP 3기 8·9대 회장 이·취임식에 초대합니다.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2026 DHC TOP 3기 8·9대 회장 이·취임식 초대장</title>
+  
+  <!-- Open Graph (카카오톡, 문자 공유용) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2026 DHC TOP 3기 8·9대 회장 이·취임식">
+  <meta property="og:description" content="감동3기 | 여러분들을 정중히 모시고자 합니다.">
+  <meta property="og:image" content="./logo.jpg">
 
-  <title>2026 DHC TOP 3기 | 회장 이·취임식</title>
-  <link rel="stylesheet" href="./style.css">
+  <!-- Tailwind CSS & FontAwesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts (Pretendard & Noto Serif KR) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+    .font-serif-kr {
+      font-family: 'Noto Serif KR', serif;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #b45309 0%, #d97706 50%, #f59e0b 100%);
+    }
+    .gold-text {
+      color: #b45309;
+    }
+  </style>
+
+  <!-- Firebase SDKs (v10 compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 </head>
-<body>
-  <main class="page-shell">
-    <header class="hero">
-      <p class="eyebrow">YOU ARE INVITED</p>
+<body class="flex justify-center min-h-screen">
 
-      <h1 id="eventTitle">2026 DHC TOP 3기<br>8·9대 회장 이·취임식</h1>
+  <!-- 모바일 뷰 컨테이너 (최대 480px) -->
+  <main class="w-full max-w-[480px] bg-white min-h-screen shadow-2xl relative flex flex-col pb-16">
 
-      <p id="eventMotto" class="event-motto" hidden></p>
+    <!-- 상단 배너 & 로고 -->
+    <header class="relative bg-slate-900 text-white pt-12 pb-14 px-6 text-center overflow-hidden">
+      <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+      
+      <div class="relative z-10 flex flex-col items-center">
+        <!-- 모토 배지 -->
+        <span class="inline-block py-1 px-3.5 rounded-full text-xs font-semibold tracking-widest bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-6">
+          <span id="txt-motto">감동3기</span>
+        </span>
 
-      <div id="leaderLines" class="leader-lines" hidden>
-        <p>
-          <span id="outgoingTitle"></span>
-          <strong id="outgoingName"></strong>
-        </p>
-        <p>
-          <span id="incomingTitle"></span>
-          <strong id="incomingName"></strong>
-        </p>
+        <!-- 로고 이미지 -->
+        <div class="w-28 h-28 rounded-full bg-white p-2 shadow-xl mb-6 flex items-center justify-center border-2 border-amber-400/40">
+          <img id="img-logo" src="./logo.jpg" alt="DHC TOP 로고" class="w-full h-full object-contain rounded-full" onerror="this.src='https://placehold.co/150x150?text=DHC+TOP'">
+        </div>
+
+        <!-- 행사 타이틀 -->
+        <h1 id="txt-title" class="font-serif-kr text-2xl font-bold leading-snug whitespace-pre-line tracking-tight text-slate-100">
+          2026 DHC TOP 3기<br>8·9대 회장 이·취임식
+        </h1>
+
+        <!-- 일시 요약 배지 -->
+        <div class="mt-6 flex items-center gap-2 text-sm text-slate-300 bg-slate-800/80 px-4 py-2 rounded-lg border border-slate-700">
+          <i class="fa-regular fa-calendar-check text-amber-400"></i>
+          <span id="txt-date-summary">2026년 12월 17일(목) 오후 6시</span>
+        </div>
       </div>
-
-      <p id="eventDate" class="event-date">행사 날짜를 입력해 주세요.</p>
-      <p id="eventAddressTop" class="event-address">행사 장소를 입력해 주세요.</p>
     </header>
 
-    <figure class="cover-frame">
-      <img id="coverImage" alt="" hidden>
+    <!-- 초대의 글 (Greeting) -->
+    <section class="px-6 py-12 text-center bg-amber-50/40 border-b border-amber-100/60">
+      <span class="text-xs uppercase tracking-widest gold-text font-semibold block mb-2">INVITATION</span>
+      <h2 class="font-serif-kr text-xl font-bold text-slate-800 mb-6">초대의 말씀</h2>
 
-      <div id="coverFallback" class="cover-fallback">
-        <span class="flower-mark" aria-hidden="true">✦</span>
-        <p>
-          저장소 최상위에<br>
-          <strong>logo.jpg</strong> 파일을 올려주세요.
-        </p>
-      </div>
-    </figure>
-
-    <section class="content-card message-card" aria-labelledby="messageHeading">
-      <p class="section-kicker">WELCOME</p>
-      <h2 id="messageHeading">모시는 글</h2>
-      <div class="ornament" aria-hidden="true">✦</div>
-      <p id="hostMessage"></p>
-    </section>
-
-    <section class="content-card" aria-labelledby="detailsHeading">
-      <p class="section-kicker">EVENT DETAILS</p>
-      <h2 id="detailsHeading">행사 안내</h2>
-
-      <dl class="details-list">
-        <div class="detail-row">
-          <dt>일시</dt>
-          <dd id="eventTime"></dd>
-        </div>
-
-        <div id="contactRow" class="detail-row" hidden>
-          <dt>문의</dt>
-          <dd>
-            <span id="contactName"></span>
-            <a id="phoneLink" class="inline-link" href="#" hidden>전화하기</a>
-          </dd>
-        </div>
-
-        <div id="parkingRow" class="detail-row" hidden>
-          <dt>주차</dt>
-          <dd id="parkingInfo"></dd>
-        </div>
-      </dl>
-
-      <button id="calendarButton" class="secondary-button" type="button">
-        캘린더에 저장
-      </button>
-    </section>
-
-    <section class="content-card" aria-labelledby="locationHeading">
-      <p class="section-kicker">LOCATION</p>
-      <h2 id="locationHeading">오시는 길</h2>
-      <p id="locationAddress" class="location-address">행사 장소를 입력해 주세요.</p>
-
-      <div class="map-actions">
-        <a id="naverMapButton" class="map-button" href="#">네이버 지도</a>
-        <a id="kakaoMapButton" class="map-button" href="#">카카오맵</a>
-      </div>
-    </section>
-
-    <section id="rsvpSection" class="content-card rsvp-card" aria-labelledby="rsvpHeading">
-      <p class="section-kicker">RSVP</p>
-      <h2 id="rsvpHeading">참석 여부</h2>
-
-      <p class="section-description">
-        회신해 주시면 행사 준비에 큰 도움이 됩니다.
+      <p class="text-slate-600 leading-relaxed text-sm mb-8 font-light">
+        새로운 도약과 화합의 장을 열어가는<br>
+        <strong class="font-semibold text-slate-800">DHC TOP 3기 이·취임식</strong>에<br>
+        소중한 분들을 정중히 모시고자 합니다.<br><br>
+        바쁘시더라도 부디 참석하시어<br>
+        자리를 빛내주시고 따뜻한 격려와 축하를<br>
+        보내주시면 대단히 감사하겠습니다.
       </p>
 
-      <form id="rsvpForm" class="rsvp-form">
-        <label class="form-field" for="rsvpName">
-          <span>성함</span>
-          <input
-            id="rsvpName"
-            class="form-input"
-            name="name"
-            type="text"
-            maxlength="40"
-            autocomplete="name"
-            required
-          >
-        </label>
+      <!-- 이임 / 취임 회장 명단 카드 -->
+      <div class="bg-white rounded-xl p-5 border border-amber-200/80 shadow-sm max-w-xs mx-auto space-y-3">
+        <div class="flex justify-between items-center text-sm border-b border-slate-100 pb-2">
+          <span class="text-slate-500" id="txt-outgoing-title">DHC TOP 8대 이임회장</span>
+          <span class="font-bold text-slate-800 text-base" id="txt-outgoing-name">정준수</span>
+        </div>
+        <div class="flex justify-between items-center text-sm">
+          <span class="gold-text font-medium" id="txt-incoming-title">DHC TOP 9대 취임회장</span>
+          <span class="font-bold text-slate-900 text-base" id="txt-incoming-name">이정영</span>
+        </div>
+      </div>
+    </section>
 
-        <fieldset class="form-fieldset">
-          <legend>참석 여부</legend>
+    <!-- 행사 일정 및 오시는 길 (Event Details) -->
+    <section class="px-6 py-10 border-b border-slate-100">
+      <div class="flex items-center gap-2 mb-6">
+        <i class="fa-solid fa-location-dot gold-text text-lg"></i>
+        <h2 class="font-serif-kr text-lg font-bold text-slate-800">일시 및 장소</h2>
+      </div>
 
-          <div class="attendance-options">
-            <label class="attendance-option">
-              <input type="radio" name="attendance" value="yes" required>
-              <span>참석</span>
+      <!-- 정보 리스트 -->
+      <div class="space-y-4 text-sm">
+        <div class="flex gap-3 items-start bg-slate-50 p-3.5 rounded-lg">
+          <i class="fa-regular fa-clock text-slate-400 mt-0.5"></i>
+          <div>
+            <div class="font-semibold text-slate-800">일시</div>
+            <div class="text-slate-600 mt-0.5" id="txt-full-datetime">2026년 12월 17일(목) 18:00 ~ 20:00</div>
+          </div>
+        </div>
+
+        <div class="flex gap-3 items-start bg-slate-50 p-3.5 rounded-lg">
+          <i class="fa-solid fa-map-pin text-slate-400 mt-0.5"></i>
+          <div class="flex-1">
+            <div class="font-semibold text-slate-800" id="txt-contact-name">도도모</div>
+            <div class="text-slate-600 mt-0.5" id="txt-address">대구광역시 수성구 청수로 115 도도모</div>
+            <div class="text-xs text-amber-700 bg-amber-50 border border-amber-200/60 p-2 rounded mt-2" id="txt-parking">
+              <i class="fa-solid fa-circle-info mr-1"></i> 주차 공간이 다소 협소하오니 너른 양해 부탁드립니다.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 길찾기 / 복사 / 전화 버튼 -->
+      <div class="grid grid-cols-2 gap-2 mt-5">
+        <button onclick="copyAddress()" class="flex items-center justify-center gap-2 py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition">
+          <i class="fa-regular fa-copy"></i> 주소 복사하기
+        </button>
+        <a id="btn-phone" href="tel:053-766-6700" class="flex items-center justify-center gap-2 py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition">
+          <i class="fa-solid fa-phone"></i> 장소 전화걸기
+        </a>
+      </div>
+
+      <!-- 지도 바로가기 버튼들 -->
+      <div class="mt-3 grid grid-cols-3 gap-2">
+        <a id="link-naver-map" target="_blank" class="py-2 text-center text-xs font-medium rounded-lg bg-[#03C75A]/10 text-[#03C75A] border border-[#03C75A]/30 hover:bg-[#03C75A]/20 transition">
+          네이버 지도
+        </a>
+        <a id="link-kakao-map" target="_blank" class="py-2 text-center text-xs font-medium rounded-lg bg-[#FEE500]/30 text-[#3c1e1e] border border-[#FEE500] hover:bg-[#FEE500]/50 transition">
+          카카오맵
+        </a>
+        <a id="link-tmap" target="_blank" class="py-2 text-center text-xs font-medium rounded-lg bg-blue-50 text-blue-600 border border-blue-200 hover:bg-blue-100 transition">
+          티맵
+        </a>
+      </div>
+    </section>
+
+    <!-- 참석 여부 전달 (RSVP Form) -->
+    <section class="px-6 py-10 bg-slate-50 border-b border-slate-200">
+      <div class="text-center mb-6">
+        <span class="text-xs uppercase tracking-widest gold-text font-semibold block mb-1">RSVP</span>
+        <h2 class="font-serif-kr text-xl font-bold text-slate-800">참석 여부 전달</h2>
+        <p class="text-xs text-slate-500 mt-1">원활한 행사 진행 및 식사 준비를 위해 회신 부탁드립니다.</p>
+      </div>
+
+      <form id="rsvp-form" class="space-y-4 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">성함 / 소속 <span class="text-rose-500">*</span></label>
+          <input type="text" id="rsvp-name" required placeholder="예: 홍길동 (3기)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">연락처</label>
+          <input type="tel" id="rsvp-phone" placeholder="예: 010-1234-5678" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">참석 여부 <span class="text-rose-500">*</span></label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center justify-center p-2.5 border rounded-lg cursor-pointer text-sm font-medium transition has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 has-[:checked]:text-amber-800">
+              <input type="radio" name="attendance" value="참석" checked class="hidden">
+              <i class="fa-regular fa-circle-check mr-1.5"></i> 참석합니다
             </label>
-
-            <label class="attendance-option">
-              <input type="radio" name="attendance" value="no" required>
-              <span>불참</span>
+            <label class="flex items-center justify-center p-2.5 border rounded-lg cursor-pointer text-sm font-medium transition has-[:checked]:border-slate-600 has-[:checked]:bg-slate-100 has-[:checked]:text-slate-800">
+              <input type="radio" name="attendance" value="불참" class="hidden">
+              <i class="fa-regular fa-circle-xmark mr-1.5"></i> 불참합니다
             </label>
           </div>
-        </fieldset>
+        </div>
 
-        <div id="peopleCountField" class="form-field" hidden>
-          <label for="peopleCount">참석 인원</label>
-          <select
-            id="peopleCount"
-            class="form-select"
-            name="peopleCount"
-            disabled
-          >
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">동반 인원 (본인 포함)</label>
+          <select id="rsvp-count" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
             <option value="1">1명</option>
             <option value="2">2명</option>
-            <option value="3">3명</option>
-            <option value="4">4명</option>
-            <option value="5">5명</option>
-            <option value="6">6명</option>
-            <option value="7">7명</option>
-            <option value="8">8명</option>
-            <option value="9">9명</option>
-            <option value="10">10명</option>
+            <option value="3">3명 이상</option>
           </select>
         </div>
 
-        <p class="privacy-note">
-          성함, 참석 여부, 참석 인원은 행사 준비와 참석 확인에 사용됩니다.
-          응답 명단은 초대장 방문자에게 공개되지 않습니다.
-          행사 종료 후 주최자가 응답 정보를 삭제해 주세요.
-        </p>
-
-        <label class="consent-row">
-          <input id="privacyConsent" name="privacyConsent" type="checkbox" required>
-          <span>개인정보 수집·이용에 동의합니다.</span>
-        </label>
-
-        <div class="honeypot" aria-hidden="true">
-          <label for="website">비워두세요</label>
-          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">전달 메시지 (선택)</label>
+          <input type="text" id="rsvp-note" placeholder="남기실 말씀이 있다면 적어주세요." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
         </div>
 
-        <button id="rsvpSubmit" class="rsvp-submit" type="submit" disabled>
-          회신 보내기
+        <button type="submit" id="btn-submit-rsvp" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold rounded-lg text-sm shadow transition">
+          참석 정보 제출하기
         </button>
-
-        <p id="rsvpStatus" class="rsvp-status" role="status" aria-live="polite">
-          회신 서비스를 준비하고 있습니다.
-        </p>
       </form>
     </section>
 
-    <p class="signature">WITH LOVE</p>
+    <!-- 축하 메시지 방명록 (Guestbook) -->
+    <section class="px-6 py-10">
+      <div class="text-center mb-6">
+        <span class="text-xs uppercase tracking-widest gold-text font-semibold block mb-1">GUESTBOOK</span>
+        <h2 class="font-serif-kr text-xl font-bold text-slate-800">축하의 한마디</h2>
+        <p class="text-xs text-slate-500 mt-1">새롭게 출범하는 9대 회장단에 응원을 남겨주세요.</p>
+      </div>
+
+      <!-- 메시지 작성 폼 -->
+      <form id="msg-form" class="space-y-3 mb-6">
+        <div class="flex gap-2">
+          <input type="text" id="msg-author" required placeholder="작성자 성함" class="w-1/3 px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <input type="text" id="msg-text" required placeholder="축하 메시지를 입력하세요" class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-lg text-xs transition">
+          메시지 등록
+        </button>
+      </form>
+
+      <!-- 메시지 목록 리스트 -->
+      <div id="messages-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+        <div class="text-center py-6 text-xs text-slate-400">
+          첫 번째 축하 메시지를 남겨주세요!
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 공유 및 푸터 -->
+    <footer class="mt-auto px-6 py-8 bg-slate-900 text-slate-400 text-center text-xs">
+      <button onclick="shareLink()" class="mb-4 inline-flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 rounded-full border border-slate-700 transition">
+        <i class="fa-solid fa-share-nodes"></i> 초대장 링크 공유하기
+      </button>
+      <p class="text-slate-500">DHC TOP 3기 동기회</p>
+    </footer>
+
   </main>
 
-  <div class="sticky-actions">
-    <button id="bottomRsvp" class="bottom-button bottom-button--outline" type="button">
-      참석 여부 회신
-    </button>
+  <!-- 데이터 및 스크립트 바인딩 -->
+  <script>
+    // 1. 제공해주신 설정 데이터
+    window.INVITATION = {
+      eventId: "dhc-top-2026-89-inauguration",
+      title: "2026 DHC TOP 3기\n8·9대 회장 이·취임식",
+      motto: "감동3기",
+      outgoingTitle: "DHC TOP 8대 이임회장",
+      outgoingName: "정준수",
+      incomingTitle: "DHC TOP 9대 취임회장",
+      incomingName: "이정영",
+      hostMessage: "여러분들을 정중히 모시고자 합니다.",
+      startAt: "2026-12-17T18:00:00+09:00",
+      endAt: "2026-12-17T20:00:00+09:00",
+      address: "대구광역시 수성구 청수로 115 도도모",
+      mapQuery: "도도모 대구 수성구",
+      contactName: "도도모",
+      phone: "053-766-6700",
+      parkingInfo: "주차 공간이 다소 협소하오니 너른 양해 부탁드립니다.",
+      image: "./logo.jpg",
+      imageFit: "contain",
+      imageAlt: "DHC TOP 감동3기 로고",
 
-    <button id="bottomShare" class="bottom-button bottom-button--primary" type="button">
-      초대장 공유
-    </button>
-  </div>
+      firebaseConfig: {
+        apiKey: "AIzaSyC-O8Z7FFzwULPrWk9FndozQsgosUhVfqk",
+        authDomain: "information-d8a4d.firebaseapp.com",
+        projectId: "information-d8a4d",
+        storageBucket: "information-d8a4d.firebasestorage.app",
+        messagingSenderId: "1074962948727",
+        appId: "1:1074962948727:web:82328ef034a640b4d2dc72",
+        measurementId: "G-XSGDFNJ2E4"
+      }
+    };
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    const data = window.INVITATION;
 
-  <script src="./invitation.js"></script>
-  <script type="module" src="./rsvp.js"></script>
+    // 2. DOM 요소 렌더링
+    document.getElementById('txt-motto').innerText = data.motto;
+    document.getElementById('txt-title').innerText = data.title;
+    document.getElementById('txt-outgoing-title').innerText = data.outgoingTitle;
+    document.getElementById('txt-outgoing-name').innerText = data.outgoingName;
+    document.getElementById('txt-incoming-title').innerText = data.incomingTitle;
+    document.getElementById('txt-incoming-name').innerText = data.incomingName;
+    document.getElementById('txt-contact-name').innerText = data.contactName;
+    document.getElementById('txt-address').innerText = data.address;
+    document.getElementById('txt-parking').innerHTML = `<i class="fa-solid fa-circle-info mr-1"></i> ${data.parkingInfo}`;
+    document.getElementById('btn-phone').href = `tel:${data.phone}`;
+
+    // 지도 링크 설정
+    const query = encodeURIComponent(data.mapQuery || data.address);
+    document.getElementById('link-naver-map').href = `https://map.naver.com/v5/search/${query}`;
+    document.getElementById('link-kakao-map').href = `https://map.kakao.com/link/search/${query}`;
+    document.getElementById('link-tmap').href = `https://tmap.life/search?q=${query}`;
+
+    // 주소 복사 함수
+    function copyAddress() {
+      navigator.clipboard.writeText(data.address).then(() => {
+        alert("주소가 복사되었습니다.\n" + data.address);
+      }).catch(() => {
+        prompt("주소를 복사하세요:", data.address);
+      });
+    }
+
+    // 링크 공유 함수
+    function shareLink() {
+      if (navigator.share) {
+        navigator.share({
+          title: data.title.replace('\n', ' '),
+          text: `${data.motto} - 이·취임식에 여러분을 모십니다.`,
+          url: window.location.href,
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert("초대장 링크가 복사되었습니다!");
+      }
+    }
+
+    // 3. Firebase 초기화 및 Firestore 연동
+    let db = null;
+    try {
+      firebase.initializeApp(data.firebaseConfig);
+      db = firebase.firestore();
+    } catch (e) {
+      console.warn("Firebase 초기화 에러:", e);
+    }
+
+    // [RSVP] 참석 제출
+    const rsvpForm = document.getElementById('rsvp-form');
+    rsvpForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!db) {
+        alert("Firebase가 설정되지 않았습니다.");
+        return;
+      }
+
+      const submitBtn = document.getElementById('btn-submit-rsvp');
+      submitBtn.disabled = true;
+      submitBtn.innerText = "제출 중...";
+
+      const rsvpData = {
+        name: document.getElementById('rsvp-name').value.trim(),
+        phone: document.getElementById('rsvp-phone').value.trim(),
+        attendance: document.querySelector('input[name="attendance"]:checked').value,
+        count: document.getElementById('rsvp-count').value,
+        note: document.getElementById('rsvp-note').value.trim(),
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      try {
+        await db.collection("events").doc(data.eventId).collection("rsvps").add(rsvpData);
+        alert("참석 여부가 성공적으로 전달되었습니다.\n감사합니다!");
+        rsvpForm.reset();
+      } catch (err) {
+        console.error(err);
+        alert("저장 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "참석 정보 제출하기";
+      }
+    });
+
+    // [Guestbook] 축하 메시지 등록 및 실시간 목록 조회
+    const msgForm = document.getElementById('msg-form');
+    const msgList = document.getElementById('messages-list');
+
+    if (db) {
+      // 실시간 메시지 구독
+      db.collection("events").doc(data.eventId).collection("messages")
+        .orderBy("createdAt", "desc")
+        .limit(30)
+        .onSnapshot((snapshot) => {
+          if (snapshot.empty) {
+            msgList.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">첫 번째 축하 메시지를 남겨주세요!</div>`;
+            return;
+          }
+          let html = "";
+          snapshot.forEach((doc) => {
+            const m = doc.data();
+            html += `
+              <div class="bg-slate-50 border border-slate-200/80 p-3 rounded-lg text-xs">
+                <div class="font-bold text-slate-800 mb-0.5">${escapeHtml(m.author)}</div>
+                <div class="text-slate-600">${escapeHtml(m.text)}</div>
+              </div>
+            `;
+          });
+          msgList.innerHTML = html;
+        }, (err) => {
+          console.error("메시지 로딩 오류:", err);
+        });
+
+      // 메시지 저장
+      msgForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const author = document.getElementById('msg-author').value.trim();
+        const text = document.getElementById('msg-text').value.trim();
+
+        if (!author || !text) return;
+
+        try {
+          await db.collection("events").doc(data.eventId).collection("messages").add({
+            author,
+            text,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          document.getElementById('msg-text').value = '';
+        } catch (err) {
+          console.error(err);
+          alert("메시지 등록 실패: " + err.message);
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+  </script>
 </body>
 </html>
