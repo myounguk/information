@@ -228,27 +228,4 @@ window.INVITATION = {
 
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
-
-  // 꽃 주문 링크가 설정된 경우 해당 페이지를 엽니다.
-  $("flowerButton").addEventListener("click", () => {
-    const flowerUrl = String(config.flowerUrl || "").trim();
-
-    if (!flowerUrl) {
-      showToast("꽃 주문 링크를 invitation.js에 입력해 주세요.");
-      return;
-    }
-
-    try {
-      const url = new URL(flowerUrl, window.location.href);
-
-      if (!["http:", "https:"].includes(url.protocol)) {
-        showToast("올바른 꽃 주문 링크를 입력해 주세요.");
-        return;
-      }
-
-      window.open(url.href, "_blank", "noopener,noreferrer");
-    } catch {
-      showToast("꽃 주문 링크를 확인해 주세요.");
-    }
-  });
 })();
