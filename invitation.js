@@ -141,6 +141,10 @@ window.INVITATION = {
     }
 
     setText("eventTime", timeLabel);
+    setText("outgoingTitle", config.outgoingTitle || "");
+    setText("outgoingName", config.outgoingName || "");
+    setText("incomingTitle", config.incomingTitle || "");
+    setText("incomingName", config.incomingName || "");
   } else {
     setText("eventDate", "시작 일시를 invitation.js에서 확인해 주세요.");
     setText("eventTime", "시작·종료 시간을 확인해 주세요.");
