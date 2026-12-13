@@ -12,31 +12,28 @@ window.INVITATION = {
 
   hostMessage: "여러분들을 정중히 모시고자 합니다.",
 
-  // 예: "2026-12-17T11:00:00+09:00"
   startAt: "2026-12-17T18:00:00+09:00",
   endAt: "2026-12-17T20:00:00+09:00",
 
   address: "대구광역시 수성구 청수로 115 도도모",
   mapQuery: "",
-
   contactName: "도도모",
   phone: "053-766-6700",
   parkingInfo: "주차 공간이 다소 협소하오니 너른 양해 부탁드립니다.",
 
-  // logo.jpg가 저장소 최상위에 있어야 합니다.
   image: "./logo.jpg",
   imageFit: "contain",
   imageAlt: "DHC TOP 감동3기 로고",
 
-  // Firebase 콘솔에서 웹 앱 설정값을 복사해 입력하세요.
-  const firebaseConfig = {
-  apiKey: "AIzaSyC-O8Z7FFzwULPrWk9FndozQsgosUhVfqk",
-  authDomain: "information-d8a4d.firebaseapp.com",
-  projectId: "information-d8a4d",
-  storageBucket: "information-d8a4d.firebasestorage.app",
-  messagingSenderId: "1074962948727",
-  appId: "1:1074962948727:web:82328ef034a640b4d2dc72",
-  measurementId: "G-XSGDFNJ2E4"
+  firebaseConfig: {
+    apiKey: "AIzaSyC-O8Z7FFzwULPrWk9FndozQsgosUhVfqk",
+    authDomain: "information-d8a4d.firebaseapp.com",
+    projectId: "information-d8a4d",
+    storageBucket: "information-d8a4d.firebasestorage.app",
+    messagingSenderId: "1074962948727",
+    appId: "1:1074962948727:web:82328ef034a640b4d2dc72",
+    measurementId: "G-XSGDFNJ2E4"
+  }
 };
 
 (() => {
