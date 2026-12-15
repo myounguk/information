@@ -122,6 +122,7 @@
   <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 </head>
 <body class="flex justify-center min-h-screen antialiased selection:bg-gold-200">
 
@@ -351,19 +352,22 @@
         </button>
       </div>
 
-      <!-- PIN 인증 영역 -->
+      <!-- 관리자 인증 영역 -->
       <div id="admin-auth-view" class="p-8 text-center space-y-4">
         <div class="w-12 h-12 rounded-full bg-gold-100 text-gold-600 flex items-center justify-center mx-auto text-xl">
           <i class="fa-solid fa-key"></i>
         </div>
         <div>
           <h4 class="font-bold text-navy-900 text-base">관리자 인증</h4>
-          <p class="text-xs text-stone-500 mt-1">참석자 명단 확인을 위해 비밀번호를 입력해주세요.</p>
+          <p class="text-xs text-stone-500 mt-1">참석자 명단은 관리자 Google 계정으로만 확인할 수 있습니다.</p>
         </div>
-        <form id="admin-auth-form" class="space-y-3 max-w-xs mx-auto">
-          <input type="password" id="admin-pin-input" placeholder="비밀번호 입력" class="w-full px-4 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gold-500/50 text-center font-mono">
-          <button type="submit" class="w-full py-2.5 bg-navy-950 text-gold-200 text-xs font-bold rounded-xl">인증하기</button>
-        </form>
+        <div class="max-w-xs mx-auto space-y-2">
+          <button type="button" id="btn-admin-google" onclick="signInAdminGoogle()" class="w-full py-2.5 bg-navy-950 text-gold-200 text-xs font-bold rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-brands fa-google"></i>
+            <span>Google 계정으로 관리자 로그인</span>
+          </button>
+          <p id="admin-auth-error" class="hidden text-[11px] text-rose-600 leading-relaxed"></p>
+        </div>
       </div>
 
       <!-- 관리자 실시간 대시보드 -->
@@ -516,9 +520,12 @@
 
     // 4. Firebase 초기화
     let db = null;
+    let auth = null;
+    const ADMIN_EMAIL = "divingtv.holic@gmail.com";
     try {
       firebase.initializeApp(C.firebaseConfig);
       db = firebase.firestore();
+      auth = firebase.auth();
     } catch (e) {
       console.warn("Firebase 초기화 에러:", e);
     }
@@ -610,22 +617,64 @@
 
     function openAdminModal() {
       document.getElementById('admin-modal').classList.remove('hidden');
+      // 이미 관리자로 로그인되어 있으면 바로 대시보드로
+      if (auth && auth.currentUser && (auth.currentUser.email || '').toLowerCase() === ADMIN_EMAIL) {
+        showAdminDashboard();
+      }
     }
     function closeAdminModal() {
       document.getElementById('admin-modal').classList.add('hidden');
     }
 
-    document.getElementById('admin-auth-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const pin = document.getElementById('admin-pin-input').value.trim();
-      if (pin === (C.adminPin || "1217")) {
-        document.getElementById('admin-auth-view').classList.add('hidden');
-        document.getElementById('admin-dashboard-view').classList.remove('hidden');
-        loadAdminData();
-      } else {
-        alert("비밀번호가 올바르지 않습니다.");
+    function showAdminAuthError(msg) {
+      const el = document.getElementById('admin-auth-error');
+      if (!el) return;
+      el.innerText = msg;
+      el.classList.remove('hidden');
+    }
+
+    function showAdminDashboard() {
+      const errEl = document.getElementById('admin-auth-error');
+      if (errEl) errEl.classList.add('hidden');
+      document.getElementById('admin-auth-view').classList.add('hidden');
+      document.getElementById('admin-dashboard-view').classList.remove('hidden');
+      loadAdminData();
+    }
+
+    // 관리자 로그인: divingtv.holic@gmail.com 계정만 통과 (Firestore 규칙과 동일 기준)
+    async function signInAdminGoogle() {
+      if (!auth) {
+        showAdminAuthError("Firebase 인증을 사용할 수 없습니다. 잠시 후 다시 시도해주세요.");
+        return;
       }
-    });
+      const btn = document.getElementById('btn-admin-google');
+      if (btn) btn.disabled = true;
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        const result = await auth.signInWithPopup(provider);
+        const email = ((result.user && result.user.email) || '').toLowerCase();
+        if (email !== ADMIN_EMAIL) {
+          await auth.signOut();
+          showAdminAuthError(`관리자 계정(${ADMIN_EMAIL})이 아닙니다. 관리자 계정으로 다시 로그인해주세요.`);
+          return;
+        }
+        showAdminDashboard();
+      } catch (err) {
+        console.error(err);
+        if (err.code === 'auth/popup-blocked') {
+          showAdminAuthError("팝업이 차단되었습니다. 브라우저에서 팝업을 허용한 뒤 다시 시도해주세요.");
+        } else if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request') {
+          showAdminAuthError("로그인이 취소되었습니다.");
+        } else if (err.code === 'auth/unauthorized-domain') {
+          showAdminAuthError("이 도메인은 인증이 허용되지 않았습니다. Firebase 승인된 도메인을 확인해주세요.");
+        } else {
+          showAdminAuthError("로그인 실패: " + (err.message || err.code || err));
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
 
     function loadAdminData() {
       if (!db) return;
