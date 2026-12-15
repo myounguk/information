@@ -642,6 +642,12 @@
     }
 
     // 관리자 로그인: divingtv.holic@gmail.com 계정만 통과 (Firestore 규칙과 동일 기준)
+    function buildGoogleProvider() {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      return provider;
+    }
+
     async function signInAdminGoogle() {
       if (!auth) {
         showAdminAuthError("Firebase 인증을 사용할 수 없습니다. 잠시 후 다시 시도해주세요.");
@@ -650,9 +656,7 @@
       const btn = document.getElementById('btn-admin-google');
       if (btn) btn.disabled = true;
       try {
-        const provider = new firebase.auth.GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account' });
-        const result = await auth.signInWithPopup(provider);
+        const result = await auth.signInWithPopup(buildGoogleProvider());
         const email = ((result.user && result.user.email) || '').toLowerCase();
         if (email !== ADMIN_EMAIL) {
           await auth.signOut();
@@ -662,8 +666,15 @@
         showAdminDashboard();
       } catch (err) {
         console.error(err);
-        if (err.code === 'auth/popup-blocked') {
-          showAdminAuthError("팝업이 차단되었습니다. 브라우저에서 팝업을 허용한 뒤 다시 시도해주세요.");
+        if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
+          // 모바일 사파리 등 팝업이 막히는 환경: 전체 페이지 이동 방식으로 자동 전환
+          showAdminAuthError("팝업이 막혀 Google 로그인 화면으로 이동합니다. 로그인 후 이 화면으로 돌아옵니다.");
+          try {
+            await auth.signInWithRedirect(buildGoogleProvider());
+            return;
+          } catch (e2) {
+            showAdminAuthError("로그인 화면 이동 실패: " + (e2.message || e2.code || e2));
+          }
         } else if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request') {
           showAdminAuthError("로그인이 취소되었습니다.");
         } else if (err.code === 'auth/unauthorized-domain') {
@@ -674,6 +685,23 @@
       } finally {
         if (btn) btn.disabled = false;
       }
+    }
+
+    // 리디렉션 방식으로 돌아온 경우의 결과 처리 (팝업 대체 경로)
+    if (auth) {
+      auth.getRedirectResult().then((result) => {
+        // 방금 리디렉션으로 돌아온 경우(credential 있음)에만 자동으로 대시보드 열기
+        if (!result || !result.user || !result.credential) return;
+        const email = (result.user.email || '').toLowerCase();
+        if (email === ADMIN_EMAIL) {
+          document.getElementById('admin-modal').classList.remove('hidden');
+          showAdminDashboard();
+        } else {
+          auth.signOut();
+          document.getElementById('admin-modal').classList.remove('hidden');
+          showAdminAuthError(`관리자 계정(${ADMIN_EMAIL})이 아닙니다.`);
+        }
+      }).catch((err) => console.warn("리디렉션 로그인 결과 없음:", err));
     }
 
     function loadAdminData() {
